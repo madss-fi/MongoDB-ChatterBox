@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Mini wp</title>
+      <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+      <h1 class="page-title">Your All <span class="sp">Chats</span></h1>
+
+      <!-- New Chat Button -->
+      <form method="GET" action="/chats/new" class="form-new-chat">
+            <button class="btn btn-primary">New Chat</button>
+      </form>
+      <br><br>
+
+      <!-- Wrapper for cards -->
+      <div class="chat-container">
+            <% for (let chat of chats) { %>
+                  <div class="chat">
+                        <p class="chat-from">From: <%= chat.from %></p>
+                        
+                        <div class="msg">
+                              <p class="chat-message">Message: <%= chat.message %></p>
+                              <hr>
+                        </div>
+
+                        <p class="chat-to">Received By: <%= chat.to %></p>
+                        <hr>
+
+                        <p class="chat-time"><%= chat.created_at.toString().split(" ")[4] %></p>
+                        <p class="chat-date"><%= chat.created_at.toString().split(" ").slice(0,4).join("-") %></p>
+
+                        <!-- Buttons side by side -->
+                        <div class="button-group">
+                              <form method="GET" action="/chats/<%= chat._id %>/edit" class="form-edit-chat">
+                                    <button class="btn btn-edit">Edit</button>
+                              </form>
+                              <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE" class="form-delete-chat">
+                                    <button class="btn btn-delete">Delete</button>
+                              </form>
+                        </div>
+                        
+                  </div>
+            <% } %>
+      </div>
+
+</body>
+</html>
